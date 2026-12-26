@@ -17,5 +17,9 @@ Servono Rust, `wasm-bindgen-cli` e, per Android, `JAVA_HOME`, `ANDROID_HOME`, `N
 Gli aggiornamenti si installano solo se firmati con la stessa chiave.
 
 ## Pubblicazione
-`render.yaml` e `Dockerfile` pubblicano server e webapp insieme su Render. Nell'app si imposta poi l'indirizzo ottenuto, oppure si compila con `VITE_SERVER_URL=https://...` per averlo già dentro.
+A ogni push su `main`:
+- Vercel pubblica il frontend (`vercel.json`, con l'indirizzo del server già impostato);
+- Render pubblica il server delle stanze (`Dockerfile`), che serve anche una copia della webapp.
+
+Per l'APK si compila con `VITE_SERVER_URL` (server) e `VITE_WEB_URL` (sito usato nei link condivisi).
 Le stanze stanno in memoria: dopo un riavvio le ricrea il telefono di chi segna.
