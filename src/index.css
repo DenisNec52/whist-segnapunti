@@ -2,6 +2,7 @@
 
 /* Stessi colori di denis-portfolio. Il tema scuro cambia solo le variabili. */
 :root {
+  --bottom: max(env(safe-area-inset-bottom), var(--inset-bottom, 0px));
   --c-main: #f6f8fa;
   --c-card: #ffffff;
   --c-soft: #e9edf2;

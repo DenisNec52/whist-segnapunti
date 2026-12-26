@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react'
 
 export type ThemePref = 'auto' | 'light' | 'dark'
 declare global {
-  interface Window { WhistNative?: { setDark(dark: boolean): void } }
+  interface Window { WhistNative?: { setDark(dark: boolean): void; bottomInset(): number } }
 }
 
 const KEY = 'whist-tema'

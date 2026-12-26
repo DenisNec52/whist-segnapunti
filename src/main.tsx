@@ -11,6 +11,14 @@ import { startUpdates } from './update'
 
 applyTheme()
 
+// Spazio per la barra di navigazione di Android, che cambia ruotando il telefono.
+const native = window.WhistNative
+if (native) {
+  const fit = () => document.documentElement.style.setProperty('--inset-bottom', `${native.bottomInset()}px`)
+  fit()
+  window.addEventListener('resize', fit)
+}
+
 const root = createRoot(document.getElementById('root')!)
 
 loadCore().then(
