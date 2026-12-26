@@ -22,6 +22,9 @@ android {
         manifestPlaceholders["usesCleartextTraffic"] = "true"
         applicationId = "it.whist.segnapunti"
         minSdk = 26
+        // Cartella con version.json e whist.apk; modificabile solo per le prove.
+        val updateUrl = System.getenv("WHIST_UPDATE_URL") ?: "https://whist-segnapunti.vercel.app/app/"
+        buildConfigField("String", "UPDATE_URL", "\"$updateUrl\"")
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")

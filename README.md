@@ -23,3 +23,11 @@ A ogni push su `main`:
 
 Per l'APK si compila con `VITE_SERVER_URL` (server) e `VITE_WEB_URL` (sito usato nei link condivisi).
 Le stanze stanno in memoria: dopo un riavvio le ricrea il telefono di chi segna.
+
+## Aggiornamento automatico dell'app Android
+    npm run release            # versione successiva, oppure: npm run release -- 1.2.0
+    git add -A && git commit -m "Versione ..." && git push
+
+Lo script compila, firma e mette `whist.apk` e `version.json` in `public/app/`. Le app installate (dalla 1.0.3) controllano all'apertura, scaricano in Wi-Fi, verificano l'impronta SHA-256 e si aggiornano: in silenzio quando sono in background senza partite aperte (Android 12 o superiore), altrimenti con il pulsante "Aggiorna".
+
+La chiave di firma (`~/.android/debug.keystore`, o `WHIST_KEYSTORE`) va conservata: con un'altra chiave Android rifiuta gli aggiornamenti.

@@ -38,18 +38,18 @@ export default function Entry({ game, view }: { game: Game; view: View }) {
   }
 
   return (
-    <section className="panel p-4">
-      <h2 className="text-lg font-semibold">{bidding ? 'Dichiarazioni' : 'Prese fatte'}</h2>
+    <section className="panel p-4 sm:p-5">
+      <h2 className="font-semibold">{bidding ? 'Dichiarazioni' : 'Prese fatte'}</h2>
 
-      <ul className="my-3 divide-y divide-grid">
+      <ul className="my-3 divide-y divide-line">
         {order.map((p) => (
           <li key={p}>
             <button onClick={() => setPicked(p)} aria-current={p === active || undefined}
-              className={`flex min-h-12 w-full items-center gap-2 rounded px-2 text-left ${p === active ? 'bg-wash' : ''}`}>
+              className={`flex min-h-12 w-full items-center gap-2 rounded px-2 text-left ${p === active ? 'bg-accent-soft' : ''}`}>
               <span className="min-w-0 flex-1 truncate font-medium">{players[p]}</span>
-              {p === dealer && <span className="text-sm text-soft">dà le carte</span>}
-              {!bidding && <span className="text-sm text-soft">dichiarate {bids[p]}</span>}
-              <span className={`w-8 text-right font-pen text-2xl ${!bidding && tricks[p] !== null && tricks[p] !== bids[p] ? 'text-miss' : 'text-pen'}`}>
+              {p === dealer && <span className="text-sm text-muted">dà le carte</span>}
+              {!bidding && <span className="text-sm text-muted">dichiarate {bids[p]}</span>}
+              <span className={`w-8 text-right text-lg font-semibold tabular-nums ${!bidding && tricks[p] !== null && tricks[p] !== bids[p] ? 'text-bad' : 'text-accent'}`}>
                 {values[p] ?? '–'}
               </span>
             </button>
@@ -65,20 +65,20 @@ export default function Entry({ game, view }: { game: Game; view: View }) {
           <div className="grid grid-cols-5 gap-2">
             {Array.from({ length: cards + 1 }, (_, v) => (
               <button key={v} disabled={v === banned} onClick={() => choose(v)}
-                className={`${values[active] === v ? 'btn-main' : 'btn-plain'} px-0 text-lg ${v === banned ? 'line-through' : ''}`}>
+                className={`${values[active] === v ? 'btn-main' : 'btn-plain'} px-0 text-base ${v === banned ? 'line-through' : ''}`}>
                 {v}
               </button>
             ))}
           </div>
           {banned !== null && banned <= cards && (
-            <p className="mt-2 text-sm text-soft">
+            <p className="mt-2 text-sm text-muted">
               {players[active!]} non può dire {banned}: la somma farebbe {cards}.
             </p>
           )}
         </div>
       )}
 
-      <p aria-live="polite" className="mt-4 text-sm text-soft">{status}</p>
+      <p aria-live="polite" className="mt-4 text-sm text-muted">{status}</p>
       <button disabled={!ready} className="btn-main mt-2 w-full"
         onClick={() => { setPicked(null); act({ type: bidding ? 'confirmBids' : 'confirmTricks' }) }}>
         {bidding ? 'Conferma le dichiarazioni' : 'Registra la mano'}

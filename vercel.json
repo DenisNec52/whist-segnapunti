@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "VITE_SERVER_URL=https://whist-segnapunti.onrender.com npm run build",
+  "buildCommand": "VITE_SERVER_URL=https://whist-segnapunti.onrender.com VITE_WEB_URL=https://whist-segnapunti.vercel.app npm run build",
   "outputDirectory": "dist"
 }

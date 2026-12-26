@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { viewOf, type Game, type View } from '../core'
 import { roomMissing, serverUrl, socketUrl } from '../server'
-import ServerField from './ServerField'
 import Sheet from './Sheet'
-import { Ranking, Title, winnerText } from './Summary'
+import { Ranking, headline, winnerText } from './Summary'
 
 type Status = 'connecting' | 'online' | 'offline' | 'missing' | 'closed'
 
@@ -76,15 +75,15 @@ function useRoomFeed(code: string) {
 function Current({ game, view }: { game: Game; view: View }) {
   const bidding = game.phase === 'bids'
   return (
-    <section className="panel p-4">
-      <h2 className="text-lg font-semibold">{bidding ? 'Dichiarazioni' : 'Mano in gioco'}</h2>
-      <ul className="mt-2 divide-y divide-grid">
+    <section className="panel p-4 sm:p-5">
+      <h2 className="font-semibold">{bidding ? 'Dichiarazioni' : 'Mano in gioco'}</h2>
+      <ul className="mt-2 divide-y divide-line">
         {view.order.map((p) => (
           <li key={p} className="flex min-h-11 items-center gap-2">
             <span className="min-w-0 flex-1 truncate font-medium">{game.players[p]}</span>
-            {p === view.dealer && <span className="text-sm text-soft">dà le carte</span>}
-            {!bidding && game.tricks[p] !== null && <span className="text-sm text-soft">prese {game.tricks[p]}</span>}
-            <span className="w-8 text-right font-pen text-2xl text-pen">{game.bids[p] ?? '–'}</span>
+            {p === view.dealer && <span className="text-sm text-muted">dà le carte</span>}
+            {!bidding && game.tricks[p] !== null && <span className="text-sm text-muted">prese {game.tricks[p]}</span>}
+            <span className="w-8 text-right text-lg font-semibold tabular-nums text-accent">{game.bids[p] ?? '–'}</span>
           </li>
         ))}
       </ul>
@@ -98,38 +97,33 @@ export default function Watch({ code, onLeave }: { code: string; onLeave: () => 
 
   if (!game || !view)
     return (
-      <div className="mx-auto max-w-md">
-        <section className="panel p-4">
-          <h1 className="font-pen text-2xl text-pen">Partita {code}</h1>
-          <p role="status" className="my-3">
-            {!serverUrl() ? "Imposta l'indirizzo del server, poi riapri la partita."
+      <div className="max-w-2xl">
+        <section className="panel p-4 sm:p-5">
+          <p role="status" className="mb-4">
+            {!serverUrl() ? "Prima imposta l'indirizzo del server in Impostazioni."
               : status === 'missing' ? 'Nessuna partita con questo codice. Controlla di averlo scritto bene, o chiedi un codice nuovo.'
               : status === 'closed' ? 'Chi segnava ha chiuso la partita.'
               : status === 'offline' ? 'Server non raggiungibile. Riprovo da solo tra poco.'
               : 'Mi collego…'}
           </p>
-          {!serverUrl() && <ServerField />}
-          <button className="btn-main w-full" onClick={onLeave}>Torna all'inizio</button>
+          <button className="btn-main" onClick={onLeave}>Prova un altro codice</button>
         </section>
       </div>
     )
 
+  const head = headline(game, view)
   return (
     <>
-      <header className="mb-4 flex items-center justify-between gap-3">
-        <Title game={game} view={view} />
-        <button className="btn-plain" onClick={onLeave}>Esci</button>
-      </header>
-      <p role="status" className={`mb-4 text-sm ${status === 'online' ? 'text-soft' : 'text-miss'}`}>
-        {status === 'online' ? `Segui la partita ${code} in tempo reale.`
+      <p role="status" className={`mb-4 text-sm ${status === 'online' ? 'text-muted' : 'text-bad'}`}>
+        {status === 'online' ? `${head.title}. ${head.subtitle}. Punti in tempo reale.`
           : status === 'closed' ? 'Chi segnava ha chiuso la partita. Questi sono gli ultimi punti.'
           : 'Collegamento perso: questi sono gli ultimi punti ricevuti. Riprovo da solo.'}
       </p>
-      <div className="grid items-start gap-4 lg:grid-cols-[22rem_1fr]">
+      <div className="grid items-start gap-4 lg:grid-cols-[20rem_1fr]">
         <div className="space-y-4">
           {view.over ? (
-            <section className="panel p-4">
-              <h2 className="font-pen text-2xl text-pen">{winnerText(game, view)}</h2>
+            <section className="panel p-4 sm:p-5">
+              <h2 className="text-lg font-semibold tabular-nums text-accent">{winnerText(game, view)}</h2>
             </section>
           ) : <Current game={game} view={view} />}
           <Ranking game={game} view={view} />

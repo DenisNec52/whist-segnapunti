@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { MAX_PLAYERS, MIN_PLAYERS, STREAKS, tableInfo, type Prize } from '../core'
 import { useGame } from '../store'
-import Follow from './Follow'
+import Pills from './Pills'
 
-export default function Setup({ onWatch }: { onWatch: (code: string) => void }) {
+export default function Setup() {
   const { game, start } = useGame()
   const saved = game ?? { players: ['', '', '', ''], settings: { prize: 10 as Prize, streak: 8, onesCount: true } }
   const [names, setNames] = useState(saved.players)
@@ -27,78 +27,55 @@ export default function Setup({ onWatch }: { onWatch: (code: string) => void }) 
   }
 
   return (
-    <div className="mx-auto max-w-md space-y-8">
-    <form onSubmit={submit} className="space-y-6">
-      <h1 className="font-pen text-4xl text-pen">Whist</h1>
-
-      <fieldset>
-        <legend className="mb-2 font-semibold">Quanti siete?</legend>
-        <div className="grid grid-cols-4 gap-2">
-          {Array.from({ length: MAX_PLAYERS - MIN_PLAYERS + 1 }, (_, i) => i + MIN_PLAYERS).map((n) => (
-            <button key={n} type="button" aria-pressed={names.length === n} onClick={() => resize(n)}
-              className={names.length === n ? 'btn-main' : 'btn-plain'}>
-              {n}
-            </button>
-          ))}
-        </div>
-        <p className="mt-2 text-sm text-soft">
+    <form onSubmit={submit} className="max-w-2xl space-y-4">
+      <section className="panel p-4 sm:p-5">
+        <h2 className="mb-2 font-semibold">Quanti siete?</h2>
+        <Pills label="Numero di giocatori" value={names.length} onChange={resize}
+          options={Array.from({ length: MAX_PLAYERS - MIN_PLAYERS + 1 }, (_, i) => ({ value: i + MIN_PLAYERS, label: i + MIN_PLAYERS }))} />
+        <p className="mt-2 text-sm text-muted">
           Mazzo dal {table.lowestCard} all'asso ({names.length * 8} carte), {table.sequence.length} mani.
         </p>
-      </fieldset>
+      </section>
 
-      <fieldset>
-        <legend className="font-semibold">Giocatori</legend>
-        <p className="mb-2 text-sm text-soft">In ordine di gioco attorno al tavolo. Il primo dà le carte per primo.</p>
+      <section className="panel p-4 sm:p-5">
+        <h2 className="font-semibold">Giocatori</h2>
+        <p className="mb-2 text-sm text-muted">In ordine di gioco attorno al tavolo. Il primo dà le carte per primo.</p>
         <div className="space-y-2">
           {names.map((name, i) => (
             <div key={i} className="flex gap-2">
               <input value={name} maxLength={14} aria-label={`Nome del giocatore ${i + 1}`}
                 placeholder={`Giocatore ${i + 1}`} autoComplete="off"
                 onChange={(e) => setNames(names.map((n, j) => (j === i ? e.target.value : n)))}
-                className="panel min-h-12 min-w-0 flex-1 px-3 placeholder:text-soft" />
+                className="field min-w-0 flex-1 " />
               <button type="button" disabled={i === 0} onClick={() => move(i)} className="btn-plain w-12 px-0"
                 aria-label={`Sposta su ${finalNames[i]}`}>↑</button>
             </div>
           ))}
         </div>
-        {duplicate && <p role="alert" className="mt-2 text-sm text-miss">Due giocatori hanno lo stesso nome: cambiane uno.</p>}
-      </fieldset>
+        {duplicate && <p role="alert" className="mt-2 text-sm text-bad">Due giocatori hanno lo stesso nome: cambiane uno.</p>}
+      </section>
 
-      <fieldset>
-        <legend className="font-semibold">Premio</legend>
-        <p className="mb-2 text-sm text-soft">Bonus dopo una serie di mani azzeccate di fila, penalità dopo una serie di sbagliate.</p>
-        <div className="grid grid-cols-3 gap-2">
-          {([0, 5, 10] as const).map((p) => (
-            <button key={p} type="button" aria-pressed={prize === p} onClick={() => setPrize(p)}
-              className={prize === p ? 'btn-main' : 'btn-plain'}>
-              {p === 0 ? 'Nessuno' : `±${p}`}
-            </button>
-          ))}
-        </div>
+      <section className="panel p-4 sm:p-5">
+        <h2 className="font-semibold">Premio</h2>
+        <p className="mb-2 text-sm text-muted">Bonus dopo una serie di mani azzeccate di fila, penalità dopo una serie di sbagliate.</p>
+        <Pills label="Premio" value={prize} onChange={setPrize}
+          options={([0, 5, 10] as const).map((p) => ({ value: p, label: p === 0 ? 'Nessuno' : `±${p}` }))} />
         {prize > 0 && (
-          <div role="group" aria-labelledby="streak-label" className="mt-3">
-            <p id="streak-label" className="mb-2 text-sm font-medium">Quante mani di fila?</p>
-            <div className="grid grid-cols-4 gap-2">
-              {STREAKS.map((n) => (
-                <button key={n} type="button" aria-pressed={streak === n} onClick={() => setStreak(n)}
-                  className={streak === n ? 'btn-main' : 'btn-plain'}>
-                  {n}
-                </button>
-              ))}
-            </div>
+          <div className="mt-3">
+            <p className="mb-2 text-sm font-medium">Quante mani di fila?</p>
+            <Pills label="Quante mani di fila?" value={streak} onChange={setStreak}
+              options={STREAKS.map((n) => ({ value: n, label: n }))} />
           </div>
         )}
         {prize > 0 && (
           <label className="mt-2 flex min-h-11 items-center gap-3">
-            <input type="checkbox" checked={onesCount} onChange={(e) => setOnesCount(e.target.checked)} className="size-5 accent-pen" />
+            <input type="checkbox" checked={onesCount} onChange={(e) => setOnesCount(e.target.checked)} className="size-5 accent-fill" />
             Contano anche le mani da 1 carta
           </label>
         )}
-      </fieldset>
+      </section>
 
-      <button disabled={duplicate} className="btn-main w-full text-lg">Inizia la partita</button>
+      <button disabled={duplicate} className="btn-main w-full sm:w-auto">Inizia la partita</button>
     </form>
-    <Follow onWatch={onWatch} />
-    </div>
   )
 }

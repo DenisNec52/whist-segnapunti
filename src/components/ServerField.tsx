@@ -22,10 +22,10 @@ export default function ServerField({ onSaved }: { onSaved?: () => void }) {
       <div className="mt-1 flex gap-2">
         <input id="server" type="url" inputMode="url" autoCapitalize="none" autoComplete="off" value={text}
           placeholder="https://" onChange={(e) => { setText(e.target.value); setNote(null) }}
-          className="panel min-h-12 min-w-0 flex-1 px-3 placeholder:text-soft" />
+          className="field min-w-0 flex-1 " />
         <button type="button" className="btn-plain" onClick={save}>Salva</button>
       </div>
-      <p role="status" className={`mt-1 text-sm ${note?.ok === false ? 'text-miss' : 'text-soft'}`}>{note?.text}</p>
+      <p role="status" className={`mt-1 text-sm ${note?.ok === false ? 'text-bad' : 'text-muted'}`}>{note?.text}</p>
     </div>
   )
 }

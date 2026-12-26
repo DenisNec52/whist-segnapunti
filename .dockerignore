@@ -6,3 +6,4 @@ src-tauri
 src/wasm
 .env*
 *.md
+public

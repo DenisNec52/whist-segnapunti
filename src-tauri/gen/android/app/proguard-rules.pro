@@ -19,3 +19,8 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Metodi chiamati dall'interfaccia web.
+-keepclassmembers class it.whist.segnapunti.** {
+    @android.webkit.JavascriptInterface <methods>;
+}
