@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+/* Il foglio a quadretti su cui il whist si segna di solito: penna blu, errori in rosso. */
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-pen: 'Kalam', cursive;
+  --color-paper: #f6f8f4;
+  --color-sheet: #fdfefb;
+  --color-grid: #dbe5ea;
+  --color-rule: #a9bcc8;
+  --color-ink: #1b2a4a;
+  --color-soft: #53617c;
+  --color-pen: #1d3fa8;
+  --color-wash: #e4eafb;
+  --color-miss: #b3202c;
+}
+
+body {
+  @apply min-h-dvh bg-paper text-ink font-sans antialiased;
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+button { @apply cursor-pointer disabled:cursor-not-allowed; }
+:focus-visible { outline: 3px solid var(--color-pen); outline-offset: 2px; }
+dialog::backdrop { background: rgb(27 42 74 / 0.45); }
+
+@utility btn {
+  @apply min-h-12 rounded-lg px-4 font-semibold;
+}
+@utility btn-main {
+  @apply btn bg-pen text-white disabled:bg-rule;
+}
+@utility btn-plain {
+  @apply btn border border-rule bg-sheet text-ink disabled:opacity-45;
+}
+/* Margini della pagina, oltre a tacca e barre di sistema del telefono. */
+@utility safe {
+  padding: calc(1rem + env(safe-area-inset-top)) calc(0.75rem + env(safe-area-inset-right))
+    calc(2.5rem + env(safe-area-inset-bottom)) calc(0.75rem + env(safe-area-inset-left));
+}
+@utility panel {
+  @apply rounded-lg border border-rule bg-sheet;
+}
