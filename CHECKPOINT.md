@@ -33,5 +33,5 @@ View: `{ sequence: number[], over: bool, cards: number|null, dealer: number|null
 
 ## Stato (26/12/2026)
 - Fatto e provato: core, WASM, server, web, app Android su emulatore, collegamento nei due versi.
-- APK in `release/whist-1.0.0.apk`, firmato con la chiave di debug di questo PC (`~/.android/debug.keystore`).
-- Da fare: pubblicare il server (Docker e Render mai provati), poi ricompilare con `VITE_SERVER_URL`. Nessun repository git ancora.
+- Repository privato GitHub `whist-segnapunti`; Render (piano free, workspace "My Workspace"): https://whist-segnapunti.onrender.com, pubblica a ogni push su main.
+- APK in `release/` (fuori da git), compilato con `VITE_SERVER_URL` e firmato con la chiave di debug di questo PC (`~/.android/debug.keystore`).
