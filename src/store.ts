@@ -31,7 +31,7 @@ export const useGame = create<State>()(
     }),
     {
       name: 'whist-segnapunti',
-      version: 3,
+      version: 4,
       // Il controllo del salvataggio usa il core: main.tsx lo carica a WASM pronto.
       skipHydration: true,
       partialize: ({ started, game }) => ({ started, game }),
@@ -48,10 +48,15 @@ export const useGame = create<State>()(
         }
       },
       // v1: serie fissa a 5. v2: i campi della partita erano sciolti nello stato.
+      // v3: si proponeva 8, ma la regola è 6 più 1. Le partite in corso non cambiano.
       migrate: (old, version) => {
-        if (version >= 3) return old as State
+        if (version >= 3) {
+          const { started, game } = old as State
+          if (started || game?.settings.streak !== 8) return old as State
+          return { started, game: { ...game, settings: { ...game.settings, streak: 7 } } } as State
+        }
         const { started, players, settings, hands, phase, bids, tricks } = old as Game & { started: boolean }
-        const streak = version >= 2 ? settings.streak : started ? 5 : 8
+        const streak = version >= 2 ? settings.streak : started ? 5 : 7
         const blank = players.map(() => null)
         return {
           started,

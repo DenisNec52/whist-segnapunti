@@ -6,6 +6,7 @@ import App from './App'
 import { loadCore } from './core'
 import { useGame } from './store'
 import { startSync } from './sync'
+import './pen'
 import { applyTheme } from './theme'
 import { startUpdates } from './update'
 

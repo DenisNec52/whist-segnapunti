@@ -1,5 +1,6 @@
 import { Download, RefreshCw } from 'lucide-react'
 import { inApp } from '../server'
+import { setPenPref, usePenPref } from '../pen'
 import { setPref, usePref } from '../theme'
 import { useUpdate } from '../update'
 import Pills from './Pills'
@@ -17,6 +18,7 @@ const site = import.meta.env.VITE_WEB_URL
 
 export default function Preferences() {
   const pref = usePref()
+  const pen = usePenPref()
   const { state, check, install } = useUpdate()
   const toInstall = state?.status === 'available' || state?.status === 'ready'
 
@@ -26,6 +28,15 @@ export default function Preferences() {
         <h2 className="mb-3 font-semibold">Tema</h2>
         <Pills label="Tema" value={pref} onChange={setPref}
           options={[{ value: 'auto', label: 'Automatico' }, { value: 'light', label: 'Chiaro' }, { value: 'dark', label: 'Scuro' }]} />
+      </section>
+
+      <section className="panel p-4 sm:p-5">
+        <h2 className="font-semibold">Scrittura a penna</h2>
+        <p className="mt-1 mb-3 text-sm text-muted">
+          Scrivi il numero nella casella di ogni giocatore e l'app lo trascrive. In automatico le caselle compaiono appena usi una penna.
+        </p>
+        <Pills label="Scrittura a penna" value={pen} onChange={setPenPref}
+          options={[{ value: 'auto', label: 'Automatica' }, { value: 'on', label: 'Sempre' }, { value: 'off', label: 'Mai' }]} />
       </section>
 
       {state && (

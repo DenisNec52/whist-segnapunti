@@ -3,6 +3,7 @@
 export const memory: WebAssembly.Memory;
 export const apply: (a: number, b: number, c: number, d: number) => [number, number, number, number];
 export const new_game: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+export const read_digit: (a: number, b: number, c: number) => [number, number, number, number];
 export const table_info: (a: number) => [number, number, number, number];
 export const view: (a: number, b: number) => [number, number, number, number];
 export const __wbindgen_externrefs: WebAssembly.Table;

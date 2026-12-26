@@ -5,7 +5,7 @@ import Pills from './Pills'
 
 export default function Setup() {
   const { game, start } = useGame()
-  const saved = game ?? { players: ['', '', '', ''], settings: { prize: 10 as Prize, streak: 8, onesCount: true } }
+  const saved = game ?? { players: ['', '', '', ''], settings: { prize: 10 as Prize, streak: 7, onesCount: true } }
   const [names, setNames] = useState(saved.players)
   const [prize, setPrize] = useState<Prize>(saved.settings.prize)
   const [streak, setStreak] = useState(saved.settings.streak)

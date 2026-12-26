@@ -31,3 +31,6 @@ Le stanze stanno in memoria: dopo un riavvio le ricrea il telefono di chi segna.
 Lo script compila, firma e mette `whist.apk` e `version.json` in `public/app/`. Le app installate (dalla 1.0.3) controllano all'apertura, scaricano in Wi-Fi, verificano l'impronta SHA-256 e si aggiornano: in silenzio quando sono in background senza partite aperte (Android 12 o superiore), altrimenti con il pulsante "Aggiorna".
 
 La chiave di firma (`~/.android/debug.keystore`, o `WHIST_KEYSTORE`) va conservata: con un'altra chiave Android rifiuta gli aggiornamenti.
+
+## Scrittura a penna
+`crates/core/src/ink.rs` riconosce le cifre con una piccola rete (`ink.bin`, 13 KB) che gira sul dispositivo. Dati: Alpaydin e Alimoglu, "Pen-Based Recognition of Handwritten Digits", UCI, CC BY 4.0. Per riaddestrarla e misurarla: `crates/core/examples/train_ink.rs`.

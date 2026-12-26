@@ -12,6 +12,12 @@ export function apply(game_json: string, action_json: string): string;
 export function new_game(players_json: string, settings_json: string): string;
 
 /**
+ * Legge una cifra scritta a penna: tratti `[[[x, y], ...], ...]`, numero più alto ammesso.
+ * Restituisce `{ digit, sure }`, o `null` se non c'è un segno leggibile.
+ */
+export function read_digit(strokes_json: string, max: number): string;
+
+/**
  * Restituisce il JSON `{ sequence, lowestCard }` per un tavolo da 3 a 6 giocatori.
  */
 export function table_info(players: number): string;
@@ -27,6 +33,7 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly apply: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly new_game: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly read_digit: (a: number, b: number, c: number) => [number, number, number, number];
     readonly table_info: (a: number) => [number, number, number, number];
     readonly view: (a: number, b: number) => [number, number, number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;

@@ -73,6 +73,35 @@ export function new_game(players_json, settings_json) {
 }
 
 /**
+ * Legge una cifra scritta a penna: tratti `[[[x, y], ...], ...]`, numero più alto ammesso.
+ * Restituisce `{ digit, sure }`, o `null` se non c'è un segno leggibile.
+ * @param {string} strokes_json
+ * @param {number} max
+ * @returns {string}
+ */
+export function read_digit(strokes_json, max) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        const val2 = +max;
+        const ptr0 = passStringToWasm0(strokes_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.read_digit(ptr0, len0, val2);
+        var ptr3 = ret[0];
+        var len3 = ret[1];
+        if (ret[3]) {
+            ptr3 = 0; len3 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred4_0 = ptr3;
+        deferred4_1 = len3;
+        return getStringFromWasm0(ptr3, len3);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
  * Restituisce il JSON `{ sequence, lowestCard }` per un tavolo da 3 a 6 giocatori.
  * @param {number} players
  * @returns {string}

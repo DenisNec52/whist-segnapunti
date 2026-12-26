@@ -60,3 +60,12 @@ pub fn table_info(players: u32) -> Result<String, JsError> {
     };
     info().map_err(error)
 }
+
+/// Legge una cifra scritta a penna: tratti `[[[x, y], ...], ...]`, numero più alto ammesso.
+/// Restituisce `{ digit, sure }`, o `null` se non c'è un segno leggibile.
+#[wasm_bindgen]
+pub fn read_digit(strokes_json: &str, max: u8) -> Result<String, JsError> {
+    parse::<Vec<whist_core::ink::Stroke>>(strokes_json)
+        .and_then(|strokes| dump(&whist_core::ink::read_digit(&strokes, max)))
+        .map_err(error)
+}

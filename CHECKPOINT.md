@@ -37,3 +37,4 @@ View: `{ sequence: number[], over: bool, cards: number|null, dealer: number|null
 - APK in `release/` (fuori da git), compilato con `VITE_SERVER_URL` e firmato con la chiave di debug di questo PC (`~/.android/debug.keystore`).
 - Frontend su Vercel: https://whist-segnapunti.vercel.app (progetto `whist-segnapunti`); APK in `public/app/`.
 - Versione 1.0.3: aggiornamento automatico (`Updater.kt`, `scripts/release.mjs`, `public/app/`) e impaginazione come le altre app di Denis (`Shell.tsx`: menu laterale, barra in basso sul telefono, tema chiaro/scuro, colori del portfolio). Niente Python nel progetto.
+- Versione 1.1.0: scrittura a penna (`ink.rs`, `WriteBox.tsx`, `pen.ts`); premio predefinito a 7 mani di fila, confermato da Denis ("6 più 1").

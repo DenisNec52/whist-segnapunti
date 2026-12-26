@@ -52,6 +52,13 @@ export const viewOf = (game: Game): View => JSON.parse(wasm.view(JSON.stringify(
 export const tableInfo = (players: number): { sequence: number[]; lowestCard: string } =>
   JSON.parse(wasm.table_info(players))
 
+export type Point = [x: number, y: number]
+export interface Reading { digit: number; sure: boolean }
+
+/** Cifra scritta a penna; `max` è il numero più alto che ha senso aspettarsi. */
+export const readDigit = (strokes: Point[][], max: number): Reading | null =>
+  JSON.parse(wasm.read_digit(JSON.stringify(strokes), max))
+
 export const sum = (values: Draft) => values.reduce<number>((a, b) => a + (b ?? 0), 0)
 
 /** Mano da provare in modifica: il messaggio d'errore del core, o null se va bene. */
