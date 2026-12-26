@@ -26,9 +26,14 @@ export const saveServer = (url: string) => localStorage.setItem(KEY, url)
 export const socketUrl = (code: string) =>
   `${serverUrl().replace(/^http/, 'ws')}/api/rooms/${encodeURIComponent(code)}/ws`
 
-/** Sul web il link porta a questa stessa pagina; dall'app, a quella servita dal server. */
-export const shareLink = (code: string) =>
-  `${inApp ? serverUrl() : location.origin}/?stanza=${encodeURIComponent(code)}`
+// Sito pubblico (Vercel) collegato al server predefinito.
+const site = (import.meta.env.VITE_WEB_URL ?? '').trim().replace(/\/+$/, '')
+
+/** Sul web il link porta a questa pagina; dall'app al sito pubblico, o al server scelto a mano (es. in casa). */
+export const shareLink = (code: string) => {
+  const base = !inApp ? location.origin : site && serverUrl() === built ? site : serverUrl()
+  return `${base}/?stanza=${encodeURIComponent(code)}`
+}
 
 export const cleanCode = (text: string) => text.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5)
 
