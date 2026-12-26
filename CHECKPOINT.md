@@ -35,3 +35,4 @@ View: `{ sequence: number[], over: bool, cards: number|null, dealer: number|null
 - Fatto e provato: core, WASM, server, web, app Android su emulatore, collegamento nei due versi.
 - Repository privato GitHub `whist-segnapunti`; Render (piano free, workspace "My Workspace"): https://whist-segnapunti.onrender.com, pubblica a ogni push su main.
 - APK in `release/` (fuori da git), compilato con `VITE_SERVER_URL` e firmato con la chiave di debug di questo PC (`~/.android/debug.keystore`).
+- Frontend su Vercel: https://whist-segnapunti.vercel.app (progetto `whist-segnapunti`); APK attuale 1.0.2, compilato anche con `VITE_WEB_URL`.
